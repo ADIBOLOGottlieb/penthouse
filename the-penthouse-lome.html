@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE PENTHOUSE — Restaurant Gastronomique · Lomé</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Josefin+Sans:wght@100;300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:   #050404;
+  --charcoal:#0D0C0B;
+  --obsidian:#141210;
+  --ash:     #1E1C19;
+  --smoke:   #2C2A26;
+  --silver:  #8A8680;
+  --mist:    #C4BFB8;
+  --pearl:   #EDE8E1;
+  --champagne:#D4C5A5;
+  --gold:    #B8986A;
+  --warm-white:#F5F1EB;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--pearl);
+  font-family: 'EB Garamond', serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* LOADER */
+.loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 9000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: 32px;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+.loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: 'Italiana', serif;
+  font-size: 3.5rem;
+  letter-spacing: 0.25em;
+  color: var(--champagne);
+  opacity: 0;
+  animation: loaderFadeIn 1s ease 0.3s forwards;
+}
+.loader-tagline {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--silver);
+  opacity: 0;
+  animation: loaderFadeIn 1s ease 0.7s forwards;
+}
+.loader-line {
+  width: 0; height: 1px;
+  background: var(--gold);
+  animation: loaderLine 1.5s ease 0.5s forwards;
+}
+@keyframes loaderFadeIn { to { opacity: 1; } }
+@keyframes loaderLine { to { width: 120px; } }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 32px 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.5s;
+}
+nav.scrolled {
+  background: rgba(5,4,4,0.95);
+  backdrop-filter: blur(20px);
+  padding: 20px 72px;
+  border-bottom: 1px solid rgba(184,152,106,0.08);
+}
+.nav-logo {
+  font-family: 'Italiana', serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  color: var(--champagne);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 48px; list-style: none; }
+.nav-links a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--silver);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--champagne); }
+.nav-reserve {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+  transition: color 0.3s;
+}
+.nav-reserve:hover { color: var(--champagne); border-color: var(--champagne); }
+
+/* HERO */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex; align-items: flex-end;
+  padding: 0 72px 100px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+}
+.hero-bg-gradient {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 100% 70% at 60% 0%, rgba(184,152,106,0.06), transparent 60%),
+    linear-gradient(175deg, #050404 0%, #0D0C0B 30%, #1a1208 60%, #050404 100%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(184,152,106,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,152,106,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+}
+.hero-circle {
+  position: absolute;
+  top: 50%; left: 60%;
+  transform: translate(-50%, -50%);
+  width: min(600px, 80vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(184,152,106,0.07);
+  border-radius: 50%;
+  animation: rotateCircle 40s linear infinite;
+}
+.hero-circle::before {
+  content: '';
+  position: absolute;
+  inset: 40px;
+  border: 1px solid rgba(184,152,106,0.05);
+  border-radius: 50%;
+  animation: rotateCircle 25s linear infinite reverse;
+}
+@keyframes rotateCircle { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.hero-right-text {
+  position: absolute;
+  right: 72px; top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: right center;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--silver);
+  opacity: 0.4;
+  white-space: nowrap;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+.hero-pre {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 16px;
+  opacity: 0;
+  animation: slideUp 1s ease 1.8s forwards;
+}
+.hero-pre::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+.hero-title {
+  font-family: 'Italiana', serif;
+  font-size: clamp(5rem, 11vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  color: var(--warm-white);
+  opacity: 0;
+  animation: slideUp 1.2s ease 2s forwards;
+}
+.hero-title-sub {
+  font-family: 'Italiana', serif;
+  font-size: clamp(5rem, 11vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245,241,235,0.25);
+  margin-left: 80px;
+}
+
+.hero-desc {
+  margin-top: 36px;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--mist);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 420px;
+  opacity: 0;
+  animation: slideUp 1s ease 2.2s forwards;
+}
+.hero-actions {
+  margin-top: 48px;
+  display: flex; align-items: center; gap: 40px;
+  opacity: 0;
+  animation: slideUp 1s ease 2.4s forwards;
+}
+.btn-ghost {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--pearl);
+  text-decoration: none;
+  padding: 14px 36px;
+  border: 1px solid rgba(237,232,225,0.2);
+  transition: all 0.4s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--champagne); color: var(--champagne); background: rgba(212,197,165,0.04); }
+.btn-text-link {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+  transition: gap 0.3s;
+}
+.btn-text-link:hover { gap: 18px; }
+.btn-text-link::after { content: '→'; }
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0;
+  animation: slideUp 1s ease 2.8s forwards;
+}
+.scroll-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: dotPulse 2s ease infinite;
+}
+@keyframes dotPulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.5); opacity: 0.3; }
+}
+.scroll-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--silver);
+  opacity: 0.5;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MARQUEE */
+.marquee-wrap {
+  background: var(--ash);
+  border-top: 1px solid rgba(184,152,106,0.1);
+  border-bottom: 1px solid rgba(184,152,106,0.1);
+  padding: 18px 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+  gap: 0;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: 32px;
+  padding: 0 40px;
+  white-space: nowrap;
+}
+.marquee-text {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.marquee-sep {
+  color: var(--gold);
+  font-size: 0.5rem;
+  opacity: 0.6;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* PHILOSOPHY */
+.philosophy {
+  padding: 180px 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: center;
+  background: var(--charcoal);
+}
+.phil-left .section-num {
+  font-family: 'Italiana', serif;
+  font-size: 8rem;
+  color: rgba(184,152,106,0.06);
+  line-height: 1;
+  margin-bottom: -20px;
+}
+.phil-left .section-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.phil-left .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.phil-left h2 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2.8rem, 4vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--warm-white);
+  letter-spacing: 0.02em;
+}
+.phil-left h2 em {
+  font-style: italic;
+  color: var(--champagne);
+}
+
+.phil-right p {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--mist);
+  font-weight: 400;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+.phil-right p:last-of-type { margin-bottom: 40px; }
+.phil-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(184,152,106,0.12);
+}
+.pstat-num {
+  font-family: 'Italiana', serif;
+  font-size: 3rem;
+  color: var(--champagne);
+  line-height: 1;
+}
+.pstat-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-top: 4px;
+  opacity: 0.6;
+}
+
+/* MENU */
+.menu-section {
+  background: var(--black);
+  padding: 160px 72px;
+}
+.menu-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 80px;
+}
+.menu-header-left .section-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.menu-header-left .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.menu-header-left h2 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 1;
+  color: var(--warm-white);
+}
+.menu-header-left h2 em { font-style: italic; color: transparent; -webkit-text-stroke: 1px var(--champagne); }
+.menu-note {
+  max-width: 280px;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--silver);
+  line-height: 1.7;
+  margin-top: 8px;
+  opacity: 0.7;
+  text-align: right;
+  align-self: flex-end;
+}
+
+.menu-categories {
+  display: flex; gap: 0;
+  border-bottom: 1px solid rgba(184,152,106,0.1);
+  margin-bottom: 64px;
+}
+.mcat {
+  background: none; border: none;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--silver);
+  padding: 14px 28px;
+  cursor: crosshair;
+  transition: color 0.3s;
+  position: relative;
+}
+.mcat.active { color: var(--champagne); }
+.mcat.active::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+}
+.mcat:hover { color: var(--mist); }
+
+.menu-list { display: none; }
+.menu-list.active { display: block; }
+
+.menu-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(184,152,106,0.06);
+  transition: background 0.3s;
+  position: relative;
+}
+.menu-item::before {
+  content: '';
+  position: absolute;
+  left: -72px; right: -72px; top: 0; bottom: 0;
+  background: rgba(184,152,106,0.025);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.menu-item:hover::before { opacity: 1; }
+
+.menu-item-left {}
+.menu-item-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--pearl);
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 12px;
+}
+.menu-badge {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--black);
+  padding: 3px 8px;
+  font-weight: 600;
+}
+.menu-item-desc {
+  font-size: 0.9rem;
+  color: var(--silver);
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+.menu-item-price {
+  font-family: 'Italiana', serif;
+  font-size: 1.4rem;
+  color: var(--champagne);
+  white-space: nowrap;
+}
+
+/* EXPERIENCES GRID */
+.exp-section {
+  background: var(--obsidian);
+  padding: 160px 72px;
+}
+.exp-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+.exp-header .section-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  justify-content: center;
+  display: flex; align-items: center; gap: 12px;
+}
+.exp-header .section-tag::before,
+.exp-header .section-tag::after { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.exp-header h2 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  color: var(--warm-white);
+}
+.exp-header h2 em { font-style: italic; color: var(--champagne); }
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+}
+.exp-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+.exp-card:first-child { grid-row: span 2; min-height: 640px; }
+.exp-card-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.7s ease;
+}
+.exp-card:hover .exp-card-bg { transform: scale(1.04); }
+.ec1 .exp-card-bg { background: linear-gradient(145deg, #3D2800 0%, #1A0E00 50%, #050404 100%); }
+.ec2 .exp-card-bg { background: linear-gradient(145deg, #00241A 0%, #001008 100%); }
+.ec3 .exp-card-bg { background: linear-gradient(145deg, #1A1A00 0%, #0A0A00 100%); }
+.ec4 .exp-card-bg { background: linear-gradient(145deg, #1A0024 0%, #080010 100%); }
+.ec5 .exp-card-bg { background: linear-gradient(145deg, #001A24 0%, #000810 100%); }
+
+.exp-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,4,4,0.92) 0%, rgba(5,4,4,0.2) 50%, transparent 100%);
+}
+.exp-card-num {
+  position: absolute; top: 24px; right: 24px;
+  font-family: 'Italiana', serif;
+  font-size: 5rem;
+  color: rgba(184,152,106,0.07);
+  line-height: 1;
+}
+.exp-card-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 36px;
+}
+.exp-card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+.exp-card-content h3 {
+  font-family: 'Italiana', serif;
+  font-size: 1.6rem;
+  color: var(--warm-white);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.exp-card-content p {
+  font-size: 0.85rem;
+  color: var(--mist);
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+.exp-card-line {
+  position: absolute; top: 0; left: 0;
+  width: 2px; height: 0;
+  background: var(--gold);
+  transition: height 0.5s ease;
+}
+.exp-card:hover .exp-card-line { height: 100%; }
+
+/* PLATEAU SIGNATURE */
+.plateau-section {
+  background: var(--ash);
+  padding: 140px 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+.plateau-visual {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.plateau-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(184,152,106,0.15);
+}
+.plateau-ring:nth-child(1) { width: 100%; aspect-ratio: 1; animation: slowSpin 60s linear infinite; }
+.plateau-ring:nth-child(2) { width: 75%; aspect-ratio: 1; animation: slowSpin 40s linear infinite reverse; border-style: dashed; }
+.plateau-ring:nth-child(3) { width: 50%; aspect-ratio: 1; animation: slowSpin 25s linear infinite; }
+@keyframes slowSpin { to { transform: rotate(360deg); } }
+
+.plateau-center {
+  position: relative; z-index: 2;
+  width: 200px; height: 200px;
+  background: var(--smoke);
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  border: 1px solid rgba(184,152,106,0.2);
+  text-align: center;
+  padding: 20px;
+}
+.plateau-center-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.plateau-center-name {
+  font-family: 'Italiana', serif;
+  font-size: 1.1rem;
+  color: var(--champagne);
+  letter-spacing: 0.05em;
+}
+
+.plateau-text .section-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.plateau-text .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.plateau-text h2 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2.5rem, 3.5vw, 4rem);
+  color: var(--warm-white);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.plateau-text h2 em { font-style: italic; color: var(--champagne); }
+.plateau-text p {
+  font-size: 1.05rem;
+  color: var(--mist);
+  font-style: italic;
+  line-height: 1.8;
+  opacity: 0.7;
+  margin-bottom: 40px;
+}
+.plateau-price-tag {
+  display: inline-flex; align-items: center; gap: 16px;
+  background: var(--smoke);
+  padding: 16px 28px;
+  border: 1px solid rgba(184,152,106,0.2);
+  margin-bottom: 28px;
+}
+.price-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.price-val {
+  font-family: 'Italiana', serif;
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+.price-sep { width: 1px; height: 30px; background: rgba(184,152,106,0.2); }
+
+/* INFO STRIP */
+.info-strip {
+  background: var(--charcoal);
+  padding: 0 72px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(184,152,106,0.1);
+  border-bottom: 1px solid rgba(184,152,106,0.1);
+}
+.info-cell {
+  padding: 64px 0;
+  display: flex; flex-direction: column; gap: 16px;
+  border-right: 1px solid rgba(184,152,106,0.08);
+  padding-right: 60px;
+  padding-left: 60px;
+}
+.info-cell:first-child { padding-left: 0; }
+.info-cell:last-child { border-right: none; }
+.info-cell-icon {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+.info-cell h3 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.info-cell p, .info-cell li {
+  font-size: 0.95rem;
+  color: var(--silver);
+  font-style: italic;
+  line-height: 1.8;
+  list-style: none;
+}
+.hours-pair {
+  display: flex; justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(184,152,106,0.06);
+}
+.hours-day { color: var(--mist); font-style: italic; }
+.hours-time { color: var(--silver); font-size: 0.85rem; letter-spacing: 0.05em; font-family: 'Josefin Sans', sans-serif; }
+.info-closed { color: rgba(184,152,106,0.4); font-size: 0.8rem; font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.2em; }
+
+/* TESTIMONIAL */
+.testimonial {
+  background: var(--black);
+  padding: 160px 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.testimonial::before {
+  content: '"';
+  position: absolute; top: 60px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Italiana', serif;
+  font-size: 30rem;
+  color: rgba(184,152,106,0.025);
+  line-height: 1;
+  pointer-events: none;
+}
+.testimonial-text {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-style: italic;
+  color: var(--pearl);
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  position: relative; z-index: 2;
+}
+.testimonial-author {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* RESERVATION */
+.reservation {
+  background: var(--obsidian);
+  padding: 160px 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+.res-left .section-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.res-left .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.res-left h2 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2.8rem, 4vw, 4.5rem);
+  color: var(--warm-white);
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+.res-left h2 em { font-style: italic; color: var(--champagne); }
+.res-left p {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--silver);
+  line-height: 1.8;
+  opacity: 0.65;
+  margin-bottom: 48px;
+}
+.res-contact { display: flex; flex-direction: column; gap: 20px; }
+.res-contact-row {
+  display: flex; align-items: center; gap: 20px;
+  font-size: 1rem;
+  color: var(--mist);
+  font-style: italic;
+}
+.res-contact-ico {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(184,152,106,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.res-form { display: flex; flex-direction: column; gap: 0; }
+.res-form-title {
+  font-family: 'Italiana', serif;
+  font-size: 1.8rem;
+  color: var(--champagne);
+  margin-bottom: 36px;
+  font-style: italic;
+}
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.fg { margin-bottom: 28px; }
+.fg label {
+  display: block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+.fg input, .fg select, .fg textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(184,152,106,0.2);
+  color: var(--pearl);
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  padding: 10px 0;
+  outline: none;
+  transition: border-color 0.3s;
+  cursor: crosshair;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-bottom-color: var(--gold);
+}
+.fg select { background: var(--obsidian); -webkit-appearance: none; }
+.fg select option { background: var(--obsidian); }
+.fg textarea { resize: none; height: 70px; }
+.res-submit {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  padding: 18px 0;
+  width: 100%;
+  cursor: crosshair;
+  transition: all 0.4s;
+  margin-top: 8px;
+}
+.res-submit:hover { background: var(--gold); color: var(--black); }
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  padding: 100px 72px 48px;
+  border-top: 1px solid rgba(184,152,106,0.08);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+.footer-brand-logo {
+  font-family: 'Italiana', serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.2em;
+  color: var(--champagne);
+  display: block;
+  margin-bottom: 20px;
+}
+.footer-brand p {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--silver);
+  line-height: 1.7;
+  opacity: 0.5;
+  max-width: 280px;
+}
+.footer-social { display: flex; gap: 12px; margin-top: 28px; }
+.fsoc {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(184,152,106,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--silver);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.6rem;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: all 0.3s;
+}
+.fsoc:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col h4 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--silver);
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.footer-col a:hover { opacity: 0.9; color: var(--mist); }
+.footer-bottom {
+  border-top: 1px solid rgba(184,152,106,0.06);
+  padding-top: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-bottom p {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--silver);
+  opacity: 0.25;
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  nav { padding: 20px 24px; }
+  nav.scrolled { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 0 24px 80px; }
+  .hero-right-text { display: none; }
+  .hero-title { font-size: 4.5rem; }
+  .philosophy { grid-template-columns: 1fr; padding: 100px 24px; gap: 48px; }
+  .menu-section { padding: 100px 24px; }
+  .menu-header { flex-direction: column; gap: 24px; }
+  .menu-note { text-align: left; }
+  .exp-section { padding: 100px 24px; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .exp-card:first-child { grid-row: auto; min-height: 320px; }
+  .plateau-section { grid-template-columns: 1fr; padding: 100px 24px; }
+  .info-strip { grid-template-columns: 1fr; padding: 0 24px; }
+  .info-cell { border-right: none; padding: 40px 0; border-bottom: 1px solid rgba(184,152,106,0.08); }
+  .reservation { grid-template-columns: 1fr; padding: 100px 24px; }
+  footer { padding: 80px 24px 40px; }
+  .footer-top { grid-template-columns: 1fr; gap: 48px; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo">THE PENTHOUSE</div>
+  <div class="loader-line"></div>
+  <div class="loader-tagline">Restaurant Gastronomique · Lomé, Togo</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">The Penthouse</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophie</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experiences">Expériences</a></li>
+    <li><a href="#info">Infos</a></li>
+  </ul>
+  <a href="#reservation" class="nav-reserve">Réserver</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-circle"></div>
+  </div>
+  <div class="hero-right-text">Avedji, Lomé · +228 71 92 33 33</div>
+
+  <div class="hero-content">
+    <p class="hero-pre">Restaurant Gastronomique</p>
+    <h1 class="hero-title">
+      The<br>
+      <span class="hero-title-sub">Penthouse</span>
+    </h1>
+    <p class="hero-desc">Là où l'élégance rencontre l'excellence. Un voyage culinaire entre gastronomie et authenticité.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-ghost">Découvrir le menu</a>
+      <a href="#reservation" class="btn-text-link">Réserver une table</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <div class="scroll-dot"></div>
+    <span class="scroll-label">Explorer</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-text">Restaurant Gastronomique</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Cuisine Afro-Française</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Petit Déjeuner · Déjeuner · Dîner</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Spécialités Togolaises & Nigérianes</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Cadre Raffiné</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Avedji, Lomé</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Événements Privés</span><span class="marquee-sep">✦</span></div>
+    <!-- duplicate -->
+    <div class="marquee-item"><span class="marquee-text">Restaurant Gastronomique</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Cuisine Afro-Française</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Petit Déjeuner · Déjeuner · Dîner</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Spécialités Togolaises & Nigérianes</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Cadre Raffiné</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Avedji, Lomé</span><span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-text">Événements Privés</span><span class="marquee-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="phil-left reveal">
+    <div class="section-num">01</div>
+    <p class="section-tag">Notre philosophie</p>
+    <h2>Un voyage<br>culinaire entre<br><em>gastronomie</em><br>et authenticité</h2>
+  </div>
+  <div class="phil-right reveal">
+    <p>The Penthouse est votre nouvelle destination gastronomique à Lomé. Un cadre sublime, raffiné, pensé pour éveiller vos sens et rendre chaque instant inoubliable.</p>
+    <p>Ici, chaque élément est une ode au goût, chaque plat une invitation au voyage. Nous célébrons la richesse des traditions togolaises et nigérianes avec élégance, dans un espace chic et épuré qui sublime chaque détail.</p>
+    <div class="phil-stats">
+      <div>
+        <div class="pstat-num">Mardi–Dim</div>
+        <div class="pstat-label">Jours d'ouverture</div>
+      </div>
+      <div>
+        <div class="pstat-num">9H–00H</div>
+        <div class="pstat-label">Horaires d'accueil</div>
+      </div>
+      <div>
+        <div class="pstat-num">2 pour 1</div>
+        <div class="pstat-label">Expérience duo dès 10 000 FCFA</div>
+      </div>
+      <div>
+        <div class="pstat-num">★ 4.7</div>
+        <div class="pstat-label">Note clientèle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div class="menu-header-left">
+      <p class="section-tag">Notre carte</p>
+      <h2>La <em>Table</em></h2>
+    </div>
+    <p class="menu-note">Une carte construite autour des produits frais et des traditions culinaires d'Afrique.</p>
+  </div>
+
+  <div class="menu-categories">
+    <button class="mcat active" onclick="switchMenu(this,'pdj')">Petit-déjeuner</button>
+    <button class="mcat" onclick="switchMenu(this,'entrees')">Entrées</button>
+    <button class="mcat" onclick="switchMenu(this,'plats')">Plats principaux</button>
+    <button class="mcat" onclick="switchMenu(this,'plateaux')">Plateaux</button>
+    <button class="mcat" onclick="switchMenu(this,'desserts')">Desserts</button>
+  </div>
+
+  <div class="menu-list active" id="pdj">
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Panier de fruits & petits pains <span class="menu-badge">Signature</span></div><div class="menu-item-desc">Petits pains moelleux, fruits de saison (orange, banane, raisin, ananas), tranche d'avocat</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Petit-déjeuner complet</div><div class="menu-item-desc">2 œufs à votre façon, croissant, fromage, beurre, pain complet, salade verte · Jus d'orange, ananas ou pastèque</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Formule café & viennoiserie</div><div class="menu-item-desc">Café ou thé, croissant pur beurre ou pain au chocolat, confiture maison</div></div><div class="menu-item-price">— FCFA</div></div>
+  </div>
+
+  <div class="menu-list" id="entrees">
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ceviche de bar <span class="menu-badge">Chef</span></div><div class="menu-item-desc">Bar frais mariné au citron vert, coriandre, piment doux, leche de tigre maison</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tartare de bœuf</div><div class="menu-item-desc">Bœuf haché au couteau, câpres, cornichons, moutarde de Dijon, jaune d'œuf, toast grillé</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Salade fraîcheur</div><div class="menu-item-desc">Roquette, figues, noix de cajou grillées, vinaigrette au miel et gingembre</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Velouté du jour</div><div class="menu-item-desc">Selon les arrivages du marché local, légumes de saison, huile de basilic</div></div><div class="menu-item-price">— FCFA</div></div>
+  </div>
+
+  <div class="menu-list" id="plats">
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Magret de canard <span class="menu-badge">Signature</span></div><div class="menu-item-desc">Magret rôti rosé, sauce aux fruits rouges, purée de patate douce, légumes glacés</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tagliatelles crémeuses</div><div class="menu-item-desc">Pâtes fraîches, crème de parmesan, champignons, truffe noire râpée ou poulet sauté</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Fruits de mer grillés</div><div class="menu-item-desc">Crevettes royales, calamars, saint-jacques, beurre citronné aux herbes, riz basmati</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spécialité togolaise <span class="menu-badge">Local</span></div><div class="menu-item-desc">Plat traditionnel préparé selon la tradition — nous consulter pour la sélection du jour</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Buffet nigérian <span class="menu-badge">Week-end</span></div><div class="menu-item-desc">Suya, jollof rice, egusi, plantain frit, puff-puff — cadre chic et épuré</div></div><div class="menu-item-price">— FCFA</div></div>
+  </div>
+
+  <div class="menu-list" id="plateaux">
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Plateau DORIMIN <span class="menu-badge">Signature</span></div><div class="menu-item-desc">Plateau généreux pensé pour le partage — idéal en famille ou entre amis. Commander 3h à l'avance</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Expérience Duo <span class="menu-badge">Best-seller</span></div><div class="menu-item-desc">Repas complet pour 2 personnes dans une ambiance chaleureuse et conviviale</div></div><div class="menu-item-price">10 000 FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Soirée Solo</div><div class="menu-item-desc">Formule individuelle complète : entrée, plat, dessert, boisson</div></div><div class="menu-item-price">24 000 FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Soirée Couple</div><div class="menu-item-desc">Dîner gastronomique pour 2, cadre intimiste, décoration florale, bouteille incluse</div></div><div class="menu-item-price">39 000 FCFA</div></div>
+  </div>
+
+  <div class="menu-list" id="desserts">
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Fondant au chocolat <span class="menu-badge">Coup de cœur</span></div><div class="menu-item-desc">Cœur coulant, glace vanille bourbon, tuile croustillante au praliné</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Panna cotta passion</div><div class="menu-item-desc">Panna cotta vanille, coulis de fruit de la passion, perles de basilic</div></div><div class="menu-item-price">— FCFA</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Plateau de mignardises</div><div class="menu-item-desc">Assortiment de petits fours, truffes au chocolat, financiers, fruits confits</div></div><div class="menu-item-price">— FCFA</div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="exp-section" id="experiences">
+  <div class="exp-header reveal">
+    <p class="section-tag">Nos espaces</p>
+    <h2>L'<em>art</em> de recevoir</h2>
+  </div>
+
+  <div class="exp-grid reveal">
+    <div class="exp-card ec1">
+      <div class="exp-card-bg"></div>
+      <div class="exp-card-overlay"></div>
+      <div class="exp-card-num">01</div>
+      <div class="exp-card-line"></div>
+      <div class="exp-card-content">
+        <div class="exp-card-icon">🕯️</div>
+        <h3>Salle Gastronomique</h3>
+        <p>Un intérieur chic et épuré, pensé pour sublimer chaque moment de votre repas</p>
+      </div>
+    </div>
+    <div class="exp-card ec2">
+      <div class="exp-card-bg"></div>
+      <div class="exp-card-overlay"></div>
+      <div class="exp-card-num">02</div>
+      <div class="exp-card-line"></div>
+      <div class="exp-card-content">
+        <div class="exp-card-icon">🌿</div>
+        <h3>Espace Jardin</h3>
+        <p>Terrasse verdoyante, idéale pour déjeuner ou dîner en plein air</p>
+      </div>
+    </div>
+    <div class="exp-card ec3">
+      <div class="exp-card-bg"></div>
+      <div class="exp-card-overlay"></div>
+      <div class="exp-card-num">03</div>
+      <div class="exp-card-line"></div>
+      <div class="exp-card-content">
+        <div class="exp-card-icon">💍</div>
+        <h3>Dîner Romantique</h3>
+        <p>Cadre intimiste pour célébrer l'amour — anniversaire, demande en mariage</p>
+      </div>
+    </div>
+    <div class="exp-card ec4">
+      <div class="exp-card-bg"></div>
+      <div class="exp-card-overlay"></div>
+      <div class="exp-card-num">04</div>
+      <div class="exp-card-line"></div>
+      <div class="exp-card-content">
+        <div class="exp-card-icon">🎂</div>
+        <h3>Événements Privés</h3>
+        <p>Anniversaires, réceptions, séminaires — sur mesure, avec notre équipe dédiée</p>
+      </div>
+    </div>
+    <div class="exp-card ec5">
+      <div class="exp-card-bg"></div>
+      <div class="exp-card-overlay"></div>
+      <div class="exp-card-num">05</div>
+      <div class="exp-card-line"></div>
+      <div class="exp-card-content">
+        <div class="exp-card-icon">🌙</div>
+        <h3>Soirées Thématiques</h3>
+        <p>Nuits nigérianes, buffets festifs, soirées réveillon — suivez-nous sur Instagram</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATEAU SIGNATURE -->
+<section class="plateau-section">
+  <div class="plateau-visual reveal">
+    <div class="plateau-ring"></div>
+    <div class="plateau-ring"></div>
+    <div class="plateau-ring"></div>
+    <div class="plateau-center">
+      <div class="plateau-center-icon">🍽️</div>
+      <div class="plateau-center-name">DORIMIN</div>
+    </div>
+  </div>
+  <div class="plateau-text reveal">
+    <p class="section-tag">Notre emblème</p>
+    <h2>Le Plateau<br><em>Dorimin</em></h2>
+    <p>Notre plateau signature est une expérience généreuse, savoureuse, pensée pour le plaisir et le partage. Un choix idéal pour vos moments en famille ou entre amis.</p>
+    <div class="plateau-price-tag">
+      <div><div class="price-label">Formule Duo</div><div class="price-val">10 000 FCFA</div></div>
+      <div class="price-sep"></div>
+      <div><div class="price-label">Soirée Couple</div><div class="price-val">39 000 FCFA</div></div>
+    </div>
+    <p style="font-size:0.8rem; opacity:0.4; font-family:'Josefin Sans',sans-serif; letter-spacing:0.2em; text-transform:uppercase;">Commander 3h à l'avance</p>
+    <br><br>
+    <a href="#reservation" class="btn-ghost">Réserver ce plateau</a>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip" id="info">
+  <div class="info-cell">
+    <div class="info-cell-icon">🕰️</div>
+    <h3>Horaires</h3>
+    <div class="hours-pair"><span class="hours-day">Mardi – Vendredi</span><span class="hours-time">9H – 00H</span></div>
+    <div class="hours-pair"><span class="hours-day">Samedi</span><span class="hours-time">9H – 00H</span></div>
+    <div class="hours-pair"><span class="hours-day">Dimanche</span><span class="hours-time">9H – 00H</span></div>
+    <div class="hours-pair"><span class="hours-day">Lundi</span><span class="info-closed">Fermé</span></div>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-icon">📍</div>
+    <h3>Localisation</h3>
+    <p>Avedji, à côté de l'ANASAP</p>
+    <p>Lomé, Togo</p>
+    <br>
+    <p style="font-size:0.85rem; opacity:0.5; font-family:'Josefin Sans',sans-serif; letter-spacing:0.2em; text-transform:uppercase;">+228 71 92 33 33</p>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-icon">📱</div>
+    <h3>Nous suivre</h3>
+    <p>Instagram · @thepenthouse.lome</p>
+    <p>TikTok · @thepenthouse.lome</p>
+    <br>
+    <p style="font-size:0.85rem; opacity:0.5; font-family:'Josefin Sans',sans-serif; letter-spacing:0.2em; text-transform:uppercase; line-height:1.6">Réservations & infos :<br>+228 71 92 33 33</p>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial">
+  <p class="testimonial-text">"The Penthouse, c'est un univers chic, une expérience gastronomique unique, un moment d'exception. Bienvenue dans votre voyage culinaire."</p>
+  <p class="testimonial-author">The Penthouse · Lomé, Togo</p>
+</div>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="res-left reveal">
+    <p class="section-tag">Réservation</p>
+    <h2>Réservez<br>votre <em>table</em></h2>
+    <p>Pour un dîner romantique, un déjeuner d'affaires ou une soirée d'exception, The Penthouse vous attend.</p>
+    <div class="res-contact">
+      <div class="res-contact-row"><div class="res-contact-ico">📞</div><span>+228 71 92 33 33</span></div>
+      <div class="res-contact-row"><div class="res-contact-ico">📍</div><span>Avedji, à côté de l'ANASAP, Lomé</span></div>
+      <div class="res-contact-row"><div class="res-contact-ico">⏰</div><span>Mardi – Dimanche · 9H à 00H</span></div>
+      <div class="res-contact-row"><div class="res-contact-ico">📸</div><span>@thepenthouse.lome</span></div>
+    </div>
+  </div>
+
+  <div class="res-form reveal">
+    <p class="res-form-title">Faites une demande</p>
+    <div class="frow">
+      <div class="fg"><label>Prénom</label><input type="text" placeholder="Akosua"></div>
+      <div class="fg"><label>Nom</label><input type="text" placeholder="Mensah"></div>
+    </div>
+    <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+228 __ __ __ __"></div>
+    <div class="frow">
+      <div class="fg"><label>Date souhaitée</label><input type="date"></div>
+      <div class="fg"><label>Nombre de couverts</label><select><option>1 personne</option><option>2 personnes</option><option>3–4 personnes</option><option>5–8 personnes</option><option>Événement privé</option></select></div>
+    </div>
+    <div class="fg"><label>Occasion</label><select><option>Dîner romantique</option><option>Repas d'affaires</option><option>Anniversaire</option><option>Plateau Dorimin</option><option>Soirée thématique</option><option>Autre</option></select></div>
+    <div class="fg"><label>Message (optionnel)</label><textarea placeholder="Allergies, préférences, demandes spéciales…"></textarea></div>
+    <button class="res-submit" onclick="submitRes(this)">Envoyer la demande</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-brand-logo">The Penthouse</span>
+      <p>Restaurant gastronomique au cœur de Lomé. Un voyage culinaire entre gastronomie et authenticité, dans un cadre chic et raffiné.</p>
+      <div class="footer-social">
+        <a href="#" class="fsoc">IG</a>
+        <a href="#" class="fsoc">TK</a>
+        <a href="#" class="fsoc">FB</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#philosophy">Notre philosophie</a></li>
+        <li><a href="#menu">La carte</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#info">Horaires</a></li>
+        <li><a href="#reservation">Réservation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#">Petit-déjeuner</a></li>
+        <li><a href="#">Entrées</a></li>
+        <li><a href="#">Plats principaux</a></li>
+        <li><a href="#">Plateau Dorimin</a></li>
+        <li><a href="#">Desserts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Avedji, à côté de l'ANASAP</a></li>
+        <li><a href="tel:+22871923333">+228 71 92 33 33</a></li>
+        <li><a href="#">@thepenthouse.lome</a></li>
+        <li><a href="#reservation">Réserver une table</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Penthouse — Lomé, Togo · Tous droits réservés</p>
+    <p>Ouvert mardi au dimanche · 9H – 00H</p>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2200);
+});
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// Menu tabs
+function switchMenu(btn, id) {
+  document.querySelectorAll('.mcat').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-list').forEach(l => l.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Form submit
+function submitRes(btn) {
+  btn.textContent = '✓ Demande reçue — Nous vous confirmons sous peu';
+  btn.style.background = 'rgba(184,152,106,0.1)';
+  btn.style.color = 'var(--champagne)';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
